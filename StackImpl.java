@@ -1,12 +1,13 @@
 class StackImpl implements Stack{
     public int[] integerArray;
+    private int nextIndex;
     
-    StackImpl(){
-        integerArray=new int[0];
+    StackImpl(int size){
+        integerArray=new int[size];
+        nextIndex=0;
     }
     public void push(int data){
-        extendArray();
-        integerArray[integerArray.length-1]=data;
+        integerArray[nextIndex++]=data;
     }
     private void extendArray(){
         int[] temp=new int[integerArray.length+1];
@@ -18,11 +19,8 @@ class StackImpl implements Stack{
     
     public void pop(){
         if(! isEmpty()){
-            int[] temp=new int[integerArray.length-1];
-            for (int i = 0; i < temp.length; i++){
-                temp[i]=integerArray[i];
-            }
-            integerArray=temp;
+            integerArray[nextIndex-1]=0;
+            nextIndex=nextIndex-1;
             
         }
     }
@@ -50,7 +48,7 @@ class StackImpl implements Stack{
         return 0;
     }
     public int size(){
-        return integerArray.length;
+        return nextIndex;
     }
 	public void clear(){
         integerArray=new int[0];
@@ -61,8 +59,8 @@ class StackImpl implements Stack{
     }
     public String toString(){
         String list="[ ";
-        for (int i = 0; i < integerArray.length; i++){
-            list+=integerArray[integerArray.length-1-i]+" ,";
+        for (int i = nextIndex-1; i >=0; i--){
+            list+=integerArray[i]+" ,";
         }
         return "\b\b"+list+"\b ]";
         
