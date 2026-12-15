@@ -6,12 +6,12 @@ class StackImpl implements Stack{
     }
     public void push(int data){
         extendArray();
-        integerArray[0]=data;
+        integerArray[integerArray.length-1]=data;
     }
     private void extendArray(){
         int[] temp=new int[integerArray.length+1];
         for(int i=0;i<integerArray.length;i++){
-            temp[i+1]=integerArray[i];
+            temp[i]=integerArray[i];
         }
         integerArray=temp;
     }
@@ -20,7 +20,7 @@ class StackImpl implements Stack{
         if(! isEmpty()){
             int[] temp=new int[integerArray.length-1];
             for (int i = 0; i < temp.length; i++){
-                temp[i]=integerArray[i+1];
+                temp[i]=integerArray[i];
             }
             integerArray=temp;
             
@@ -38,7 +38,13 @@ class StackImpl implements Stack{
         return topdata;
     }
     public int search(int data){
-        return 0;
+        for (int i = 0; i < integerArray.length; i++){
+            if(integerArray[i]==data){
+                return integerArray.length-1-i;
+            }
+        }
+        
+        return -1;
     }
     public int printStack(int data){
         return 0;
@@ -46,7 +52,9 @@ class StackImpl implements Stack{
     public int size(){
         return integerArray.length;
     }
-	public void clear(){}
+	public void clear(){
+        integerArray=new int[0];
+    }
 	
 	public boolean isEmpty(){
        return size()==0?true:false; 
@@ -54,9 +62,13 @@ class StackImpl implements Stack{
     public String toString(){
         String list="[ ";
         for (int i = 0; i < integerArray.length; i++){
-            list+=integerArray[i]+" ,";
+            list+=integerArray[integerArray.length-1-i]+" ,";
         }
         return "\b\b"+list+"\b ]";
         
+    }
+    
+    public int[] toArray(){
+        return integerArray;
     }
 }

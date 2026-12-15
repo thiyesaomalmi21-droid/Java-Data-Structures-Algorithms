@@ -5,15 +5,17 @@ class Demo{
         s.push(20);
         s.push(30);
         s.push(40);
+        s.push(50);
+        s.push(60);
         
         System.out.println(s);
+        System.out.println();
+        System.out.println(s.search(10));
         
         s.pop();
-        
         System.out.println(s);
-         System.out.println(s.peek());
-         System.out.println(s);
-         System.out.println(s.poll());
-         System.out.println(s);
+        System.out.println();
+        
+        
     }
 }

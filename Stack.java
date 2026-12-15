@@ -6,7 +6,7 @@ interface Stack{
     public int search(int data);
     public int size();
 	public void clear();
-	//public int[] toArray();
+	public int[] toArray();
 	public boolean isEmpty();
 
 }
